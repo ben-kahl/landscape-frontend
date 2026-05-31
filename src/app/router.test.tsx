@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 
@@ -8,8 +9,19 @@ describe("app router", () => {
     window.localStorage.clear();
   });
 
+  function renderRouter(initialPath = "/") {
+    const client = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+    render(
+      <QueryClientProvider client={client}>
+        {createAppRouter({ initialPath })}
+      </QueryClientProvider>,
+    );
+  }
+
   it("shows the welcome connection screen for unauthenticated users", () => {
-    render(createAppRouter({ initialPath: "/" }));
+    renderRouter("/");
 
     expect(
       screen.getByRole("heading", { name: /welcome to landscape/i }),
@@ -28,7 +40,7 @@ describe("app router", () => {
       JSON.stringify({ accessToken: "test-token" }),
     );
 
-    render(createAppRouter({ initialPath: "/" }));
+    renderRouter("/");
 
     expect(
       screen.getByRole("heading", { name: /dashboard/i }),

@@ -2,28 +2,12 @@ import { createMemoryRouter, RouterProvider } from "react-router-dom";
 
 import { AppShell } from "@/app/app-shell";
 import { AuthGate, NotFoundPage, OAuthCallbackPage } from "@/app/auth-gate";
-
-function DashboardPage() {
-  return (
-    <section className="space-y-2">
-      <h1 className="text-2xl font-semibold">Dashboard</h1>
-      <p className="text-muted-foreground">
-        Graph health, recent ingestion, and stack status.
-      </p>
-    </section>
-  );
-}
-
-function PlaceholderPage({ title }: { title: string }) {
-  return (
-    <section className="space-y-2">
-      <h1 className="text-2xl font-semibold">{title}</h1>
-      <p className="text-muted-foreground">
-        This control-plane workspace is being scaffolded.
-      </p>
-    </section>
-  );
-}
+import { AgentMemoryPage } from "@/features/agent-memory/agent-memory-page";
+import { DashboardPage } from "@/features/dashboard/dashboard-page";
+import { GraphPage } from "@/features/graph/graph-page";
+import { IngestPage } from "@/features/ingest/ingest-page";
+import { SettingsPage } from "@/features/settings/settings-page";
+import { SourcesPage } from "@/features/sources/sources-page";
 
 export function buildRouter(initialPath = "/") {
   return createMemoryRouter(
@@ -36,20 +20,11 @@ export function buildRouter(initialPath = "/") {
             element: <AppShell />,
             children: [
               { path: "/", element: <DashboardPage /> },
-              { path: "/ingest", element: <PlaceholderPage title="Ingest" /> },
-              { path: "/graph", element: <PlaceholderPage title="Graph" /> },
-              {
-                path: "/sources",
-                element: <PlaceholderPage title="Sources" />,
-              },
-              {
-                path: "/agent-memory",
-                element: <PlaceholderPage title="Agent Memory" />,
-              },
-              {
-                path: "/settings",
-                element: <PlaceholderPage title="Settings" />,
-              },
+              { path: "/ingest", element: <IngestPage /> },
+              { path: "/graph", element: <GraphPage /> },
+              { path: "/sources", element: <SourcesPage /> },
+              { path: "/agent-memory", element: <AgentMemoryPage /> },
+              { path: "/settings", element: <SettingsPage /> },
             ],
           },
           { path: "*", element: <NotFoundPage /> },
