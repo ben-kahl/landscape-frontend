@@ -1,4 +1,9 @@
-import { createMemoryRouter, RouterProvider } from "react-router-dom";
+import {
+  createBrowserRouter,
+  createMemoryRouter,
+  RouterProvider,
+  type RouteObject,
+} from "react-router-dom";
 
 import { AppShell } from "@/app/app-shell";
 import { AuthGate, NotFoundPage, OAuthCallbackPage } from "@/app/auth-gate";
@@ -9,34 +14,37 @@ import { IngestPage } from "@/features/ingest/ingest-page";
 import { SettingsPage } from "@/features/settings/settings-page";
 import { SourcesPage } from "@/features/sources/sources-page";
 
-export function buildRouter(initialPath = "/") {
-  return createMemoryRouter(
-    [
+const routes: RouteObject[] = [
+  {
+    element: <AuthGate />,
+    children: [
+      { path: "/oauth/callback", element: <OAuthCallbackPage /> },
       {
-        element: <AuthGate />,
+        element: <AppShell />,
         children: [
-          { path: "/oauth/callback", element: <OAuthCallbackPage /> },
-          {
-            element: <AppShell />,
-            children: [
-              { path: "/", element: <DashboardPage /> },
-              { path: "/ingest", element: <IngestPage /> },
-              { path: "/graph", element: <GraphPage /> },
-              { path: "/sources", element: <SourcesPage /> },
-              { path: "/agent-memory", element: <AgentMemoryPage /> },
-              { path: "/settings", element: <SettingsPage /> },
-            ],
-          },
-          { path: "*", element: <NotFoundPage /> },
+          { path: "/", element: <DashboardPage /> },
+          { path: "/ingest", element: <IngestPage /> },
+          { path: "/graph", element: <GraphPage /> },
+          { path: "/sources", element: <SourcesPage /> },
+          { path: "/agent-memory", element: <AgentMemoryPage /> },
+          { path: "/settings", element: <SettingsPage /> },
         ],
       },
+      { path: "*", element: <NotFoundPage /> },
     ],
-    { initialEntries: [initialPath] },
-  );
+  },
+];
+
+export function buildRouter(initialPath = "/") {
+  return createMemoryRouter(routes, { initialEntries: [initialPath] });
 }
 
 export function createAppRouter({
-  initialPath = "/",
+  initialPath,
 }: { initialPath?: string } = {}) {
-  return <RouterProvider router={buildRouter(initialPath)} />;
+  const router = initialPath
+    ? buildRouter(initialPath)
+    : createBrowserRouter(routes);
+
+  return <RouterProvider router={router} />;
 }

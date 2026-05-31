@@ -33,7 +33,7 @@ export function GraphPage({ api = createMockLandscapeApi() }: GraphPageProps) {
   return (
     <section className="space-y-4">
       <div>
-        <h1 className="text-2xl font-semibold">Graph</h1>
+        <h1 className="text-2xl font-semibold">Memory Graph</h1>
         <p className="text-sm text-muted-foreground">
           Explore current memory, inspect provenance paths, and test retrieval
           without reinforcement.
@@ -68,7 +68,7 @@ export function GraphPage({ api = createMockLandscapeApi() }: GraphPageProps) {
 
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" />
-        Include historical
+        Include historical facts
       </label>
 
       <Tabs defaultValue="whole-map">

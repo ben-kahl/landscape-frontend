@@ -311,7 +311,7 @@ export const mockQueryResult: QueryMemoryResult = {
 export const mockSettingsSummary: SettingsSummary = {
   api: {
     baseUrl: "http://localhost:8000",
-    cors: "configured",
+    cors: "configurable",
     health: "ok",
   },
   auth: {

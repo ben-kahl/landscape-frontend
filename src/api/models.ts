@@ -193,7 +193,7 @@ export type QueryMemoryResult = {
 export type SettingsSummary = {
   api: {
     baseUrl: string;
-    cors: "configured" | "missing" | "unknown";
+    cors: "configurable" | "configured" | "missing" | "unknown";
     health: "ok" | "error";
   };
   auth: {
