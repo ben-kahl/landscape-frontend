@@ -65,6 +65,7 @@ Backend changes are intentionally out of scope for this plan.
 ## Task 1: Scaffold Toolchain
 
 **Files:**
+
 - Create: `package.json`
 - Create: `index.html`
 - Create: `vite.config.ts`
@@ -136,6 +137,7 @@ Expected after scaffold: typecheck/lint may fail on missing app files until Task
 ## Task 2: App Router, Shell, And Connection Gate
 
 **Files:**
+
 - Create: `src/app/router.tsx`
 - Create: `src/app/router.test.tsx`
 - Create: `src/app/app-shell.tsx`
@@ -187,6 +189,7 @@ git commit -m "feat: scaffold frontend app shell"
 ## Task 3: Mock Landscape API And Query Hooks
 
 **Files:**
+
 - Create: `src/api/models.ts`
 - Create: `src/api/landscape-api.ts`
 - Create: `src/api/mock-landscape-api.ts`
@@ -214,14 +217,14 @@ Expected: fail because API files do not exist.
 Define resource-oriented methods:
 
 ```ts
-getDashboardSummary()
-listBatches()
-getBatch(batchId)
-listSources()
-listAgentSessions()
-getGraphSummary({ limit: 200 })
-queryMemory({ text, reinforce: false })
-getSettingsSummary()
+getDashboardSummary();
+listBatches();
+getBatch(batchId);
+listSources();
+listAgentSessions();
+getGraphSummary({ limit: 200 });
+queryMemory({ text, reinforce: false });
+getSettingsSummary();
 ```
 
 - [ ] **Step 4: Run API tests to verify GREEN**
@@ -244,6 +247,7 @@ git commit -m "feat: add mocked Landscape API contracts"
 ## Task 4: Global SSE Event Abstraction
 
 **Files:**
+
 - Create: `src/events/event-stream.ts`
 - Create: `src/events/fake-event-stream.ts`
 - Create: `src/events/event-stream.test.ts`
@@ -286,6 +290,7 @@ git commit -m "feat: add typed SSE event client"
 ## Task 5: Pages And Primary Workflow UI
 
 **Files:**
+
 - Create: `src/features/dashboard/dashboard-page.tsx`
 - Create: `src/features/dashboard/dashboard-page.test.tsx`
 - Create: `src/features/ingest/ingest-page.tsx`
@@ -337,6 +342,7 @@ git commit -m "feat: add v1 control plane pages"
 ## Task 6: OAuth Client Boundary
 
 **Files:**
+
 - Create: `src/lib/oauth-client.ts`
 - Create: `src/lib/oauth-client.test.ts`
 - Modify: `src/app/auth-gate.tsx`
@@ -380,6 +386,7 @@ git commit -m "feat: add OAuth PKCE client boundary"
 ## Task 7: Browser Smoke Test And Verification
 
 **Files:**
+
 - Create: `playwright.config.ts`
 - Create: `e2e/app.spec.ts`
 - Modify: `package.json`
@@ -431,4 +438,3 @@ git commit -m "test: add frontend smoke verification"
 - Known deferred scope: real backend endpoints, real provider import, backend `frontend` OAuth scope, backend CORS, backend global SSE, real generated OpenAPI types, and real graph summaries are intentionally deferred to the backend plan after this milestone.
 - Placeholder scan: no task uses an undefined "TBD" implementation; every task names files, tests, commands, and expected outcomes.
 - Type consistency: API-facing terms are consistent with the spec: dashboard summary, ingestion batches, provider status, graph summary, sources, agent sessions, global events, and settings summary.
-
