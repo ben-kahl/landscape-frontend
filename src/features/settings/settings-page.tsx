@@ -3,7 +3,12 @@ import { useQuery } from "@tanstack/react-query";
 import type { LandscapeApi } from "@/api/landscape-api";
 import { queryKeys } from "@/api/landscape-api";
 import { createMockLandscapeApi } from "@/api/mock-landscape-api";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  LandscapeOAuthClient,
+  readStoredOAuthSession,
+} from "@/lib/oauth-client";
 
 type SettingsPageProps = {
   api?: LandscapeApi;
@@ -16,6 +21,12 @@ export function SettingsPage({
     queryKey: queryKeys.settings,
     queryFn: () => api.getSettingsSummary(),
   });
+  const session = readStoredOAuthSession();
+
+  function handleLogout() {
+    new LandscapeOAuthClient().logout();
+    window.location.assign("/");
+  }
 
   return (
     <section className="space-y-4">
@@ -34,6 +45,15 @@ export function SettingsPage({
             <p>{settings.data?.api.baseUrl}</p>
             <p>CORS: {settings.data?.api.cors}</p>
             <p>OAuth scope: {settings.data?.auth.scope}</p>
+            <p>OAuth session: {session ? "connected" : "not connected"}</p>
+            {session ? (
+              <Button
+                className="border border-border bg-background text-foreground hover:bg-muted"
+                onClick={handleLogout}
+              >
+                Disconnect
+              </Button>
+            ) : null}
           </CardContent>
         </Card>
         <Card>
